@@ -1,0 +1,371 @@
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Wrench,
+  Home,
+  PlugZap,
+  Sparkles,
+  AudioLines,
+  Quote,
+  Phone,
+  Mail,
+  ArrowRight,
+} from "lucide-react";
+
+export default function JBHasSolutionsHome() {
+  const navItems = [
+    { label: "Home", href: "#home" },
+    { label: "Services", href: "#services" },
+    { label: "About JB", href: "#about" },
+    { label: "Success Stories", href: "#stories" },
+    { label: "Contact", href: "#contact" },
+  ];
+
+  const services = [
+    {
+      icon: AudioLines,
+      title: "A/V & Sound Reinforcement",
+      text:
+        "Crystal-clear audio for homes, venues, events, and everything in between.",
+      cta: "Explore A/V",
+      href: "#contact",
+    },
+    {
+      icon: Home,
+      title: "Home Improvement & Light Remodeling",
+      text:
+        "From repairs to upgrades, get reliable craftsmanship with a clean finish.",
+      cta: "See Home Services",
+      href: "#contact",
+    },
+    {
+      icon: PlugZap,
+      title: "Low Voltage & Home Automation",
+      text:
+        "Smart cameras, networking, lighting, and convenience systems that just work.",
+      cta: "Modernize My Home",
+      href: "#contact",
+    },
+    {
+      icon: Sparkles,
+      title: "Life Coaching & Individual Counseling",
+      text:
+        "Get clarity, momentum, and accountability for personal and professional goals.",
+      cta: "Start Coaching",
+      href: "#contact",
+    },
+  ];
+
+  const stories = [
+    {
+      quote:
+        "JB diagnosed our venue's sound nightmare in one visit after two other companies couldn't. Night and day difference!",
+      name: "Maya R.",
+      role: "Event Manager",
+    },
+    {
+      quote:
+        "The bathroom refresh was flawless and on schedule. Honest communication and a tidy workspace—rare and appreciated.",
+      name: "Daniel K.",
+      role: "Homeowner",
+    },
+    {
+      quote:
+        "Coaching with JB helped me reset goals and actually execute. I landed a promotion in 90 days.",
+      name: "Alicia P.",
+      role: "Operations Lead",
+    },
+  ];
+
+  return (
+    <div id="home" className="min-h-screen bg-neutral-50 text-neutral-900">
+      {/* Header */}
+      <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/80 bg-white/70 border-b border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <a href="#home" className="flex items-center gap-2 font-semibold">
+              <Wrench className="h-6 w-6" />
+              <span>JB Has Solutions</span>
+            </a>
+            <nav className="hidden md:flex items-center gap-6 text-sm">
+              {navItems.map((n) => (
+                <a
+                  key={n.href}
+                  href={n.href}
+                  className="hover:text-neutral-600 transition-colors"
+                >
+                  {n.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-2xl px-4 py-2 bg-black text-white shadow-sm hover:opacity-90"
+              >
+                Contact JB <ArrowRight className="h-4 w-4" />
+              </a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,0,0,0.06),transparent_60%)]" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl"
+          >
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
+              Whatever your problem,
+              <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-black to-neutral-600">
+                JB has a solution.
+              </span>
+            </h1>
+            <p className="mt-6 text-lg md:text-xl text-neutral-700">
+              From fixing your home to fixing your mindset, I specialize in solving
+              problems—big or small, conventional or unconventional.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="#services"
+                className="rounded-2xl px-5 py-3 bg-black text-white inline-flex items-center gap-2 shadow-sm hover:opacity-90"
+              >
+                Find a Solution <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#contact"
+                className="rounded-2xl px-5 py-3 border border-neutral-300 bg-white inline-flex items-center gap-2 hover:bg-neutral-50"
+              >
+                Free Consultation <Phone className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between mb-8">
+            <h2 className="text-2xl md:text-4xl font-semibold">Solutions for Every Situation</h2>
+            <a href="#contact" className="text-sm underline underline-offset-4">See all services</a>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map(({ icon: Icon, title, text, cta, href }) => (
+              <motion.a
+                key={title}
+                href={href}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.4 }}
+                className="group rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+              >
+                <div className="h-12 w-12 rounded-2xl bg-neutral-100 flex items-center justify-center mb-4">
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-sm text-neutral-700">{text}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium group-hover:gap-2 transition-all">
+                  {cta} <ArrowRight className="h-4 w-4" />
+                </span>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About / Why JB */}
+      <section id="about" className="py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <h2 className="text-2xl md:text-4xl font-semibold">When others can’t fix it, JB can.</h2>
+              <p className="mt-4 text-neutral-700">
+                I combine hands-on technical expertise with creative problem solving. From
+                sound systems and smart homes to thoughtful coaching, you’re not just hiring
+                a service—you’re partnering with a trusted fixer and thinker.
+              </p>
+              <ul className="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
+                {[
+                  "Decades of cross‑discipline experience",
+                  "Trusted across home + business",
+                  "Creative, outside‑the‑box solutions",
+                  "One call, many answers",
+                ].map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-center gap-2 rounded-2xl border border-neutral-200 bg-neutral-50 px-3 py-2"
+                  >
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-black text-white text-[10px]">✓</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              <div className="rounded-3xl border border-neutral-200 p-6 bg-neutral-50 shadow-sm">
+                <div className="flex items-center gap-3">
+                  <Wrench className="h-6 w-6" />
+                  <div>
+                    <p className="font-semibold">Core Promise</p>
+                    <p className="text-sm text-neutral-700">“Solutions for every situation.”</p>
+                  </div>
+                </div>
+                <div className="mt-4 grid sm:grid-cols-2 gap-3 text-sm">
+                  <div className="rounded-2xl bg-white border border-neutral-200 p-4">
+                    <p className="font-medium">Taglines</p>
+                    <ul className="mt-2 list-disc list-inside text-neutral-700">
+                      <li>No problem too big or small</li>
+                      <li>When others can’t, JB can</li>
+                      <li>From homes to hopes</li>
+                    </ul>
+                  </div>
+                  <div className="rounded-2xl bg-white border border-neutral-200 p-4">
+                    <p className="font-medium">Quick Links</p>
+                    <ul className="mt-2 space-y-1">
+                      <li><a href="#services" className="underline underline-offset-4">Find a service</a></li>
+                      <li><a href="#stories" className="underline underline-offset-4">Read stories</a></li>
+                      <li><a href="#contact" className="underline underline-offset-4">Book a call</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Success Stories */}
+      <section id="stories" className="py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl md:text-4xl font-semibold">Success Stories</h2>
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
+            {stories.map((s, i) => (
+              <motion.figure
+                key={i}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45 }}
+                className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm"
+              >
+                <Quote className="h-6 w-6" />
+                <blockquote className="mt-4 text-neutral-800">“{s.quote}”</blockquote>
+                <figcaption className="mt-4 text-sm text-neutral-600">
+                  <span className="font-medium text-neutral-800">{s.name}</span> · {s.role}
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-2xl md:text-4xl font-semibold">Got a problem? Let’s solve it.</h2>
+              <p className="mt-4 text-neutral-700">
+                Tell me what you’re facing. I’ll reply with options and next steps.
+              </p>
+              <div className="mt-6 space-y-3 text-sm">
+                <a
+                  href="tel:+1-000-000-0000"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-neutral-300 px-4 py-2 hover:bg-neutral-50"
+                >
+                  <Phone className="h-4 w-4" /> Call JB: (000) 000-0000
+                </a>
+                <a
+                  href="mailto:hello@jbhasSolutions.com"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-neutral-300 px-4 py-2 hover:bg-neutral-50"
+                >
+                  <Mail className="h-4 w-4" /> hello@JBHasSolutions.com
+                </a>
+              </div>
+            </div>
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="rounded-3xl border border-neutral-200 bg-neutral-50 p-6 shadow-sm"
+            >
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-sm font-medium">Name</label>
+                  <input
+                    type="text"
+                    placeholder="Your name"
+                    className="mt-1 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                  />
+                </div>
+                <div>
+                  <label className="text-sm font-medium">Email</label>
+                  <input
+                    type="email"
+                    placeholder="you@example.com"
+                    className="mt-1 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-sm font-medium">What do you need help with?</label>
+                  <textarea
+                    placeholder="Briefly describe your problem..."
+                    rows={5}
+                    className="mt-1 w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                  />
+                </div>
+                <div className="sm:col-span-2 flex items-center justify-between">
+                  <label className="inline-flex items-center gap-2 text-sm">
+                    <input type="checkbox" className="h-4 w-4" />
+                    I’d like a free 15‑min call
+                  </label>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 rounded-2xl bg-black px-5 py-3 text-white hover:opacity-90"
+                  >
+                    Send Request <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-neutral-200 bg-neutral-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="flex items-center gap-2">
+              <Wrench className="h-5 w-5" />
+              <span className="font-semibold">JB Has Solutions</span>
+            </div>
+            <p className="text-sm text-neutral-600">
+              © {new Date().getFullYear()} JB Has Solutions LLC. All rights reserved.
+            </p>
+            <nav className="text-sm">
+              <a href="#services" className="hover:underline">Services</a>
+              <span className="mx-3 text-neutral-400">•</span>
+              <a href="#about" className="hover:underline">About</a>
+              <span className="mx-3 text-neutral-400">•</span>
+              <a href="#contact" className="hover:underline">Contact</a>
+            </nav>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
